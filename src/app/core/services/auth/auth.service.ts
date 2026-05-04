@@ -1,0 +1,29 @@
+import { HttpClient } from '@angular/common/http';
+import { inject, Injectable, signal, WritableSignal } from '@angular/core';
+import { Observable } from 'rxjs';
+import { environment } from '../../../../environments/environment';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class AuthService {
+  private readonly httpClient =inject(HttpClient)
+    isLoggedIn:WritableSignal<boolean>=signal(false)
+
+
+  signUp(data:any):Observable<any>{
+  return this.httpClient.post(`${environment.baseUrl}/api/v1/auth/signup`,data)
+  }
+  signIn(data:any):Observable<any>{
+  return this.httpClient.post(`${environment.baseUrl}/api/v1/auth/signin`,data)
+  }
+  forgetPass(data:any):Observable<any>{
+  return this.httpClient.post(`${environment.baseUrl}/api/v1/auth/forgotPasswords`,data)
+  }
+  verifyResetPass(data:any):Observable<any>{
+  return this.httpClient.post(`${environment.baseUrl}/api/v1/auth/verifyResetCode`,data)
+  }
+  resetPass(data:any):Observable<any>{
+  return this.httpClient.put(`${environment.baseUrl}/api/v1/auth/resetPassword`,data)
+  }
+}

@@ -1,0 +1,39 @@
+<section class="relative overflow-hidden px-4 py-10 sm:py-14 text-white bg-green-600">
+  <div class="lg:container mx-auto">
+    <!-- BREADCRUMB -->
+    <nav aria-label="Breadcrumb" class="mb-4 text-sm text-white/90">
+      <ol class="flex items-center gap-2 text-sm text-white/70 mb-6 flex-wrap">
+        <li>
+          <a href="#" class="hover:text-white transition-colors" routerLink="/home">Home</a>
+        </li>
+        <li aria-hidden="true" class="text-white/40">/</li>
+
+        <li class="text-white font-medium">
+          All Products
+        </li>
+      </ol>
+    </nav>
+
+    <!-- CONTENT (ICON & TITLE) -->
+    <div class="flex items-center gap-5">
+      <!-- ICON CONTAINER -->
+      <div class="size-16 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center shadow-xl ring-1 ring-white/30">
+        <!-- Default Icon if no image -->
+        <i class="fas fa-heart text-2xl text-white" aria-hidden="true"></i>
+      </div>
+
+      <!-- TEXT CONTENT -->
+      <div>
+        <h1 class="text-3xl sm:text-4xl font-bold tracking-tight">
+         All Products
+        </h1>
+        <p class="text-white/80 mt-1">
+          View and manage your favorite items
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<app-product-home></app-product-home>
+<app-featured></app-featured>

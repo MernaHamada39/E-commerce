@@ -1,0 +1,72 @@
+<section class="relative overflow-hidden px-4 py-10 sm:py-14 text-white bg-green-600">
+  <div class="lg:container mx-auto">
+    <!-- BREADCRUMB -->
+    <nav aria-label="Breadcrumb" class="mb-4 text-sm text-white/90">
+      <ol class="flex items-center gap-2 text-sm text-white/70 mb-6 flex-wrap">
+        <li>
+          <a href="#" class="hover:text-white transition-colors" routerLink="/home">Home</a>
+        </li>
+
+        <li aria-hidden="true" class="text-white/40">/</li>
+        <li class="text-white font-medium">
+          All Categories
+        </li>
+      </ol>
+    </nav>
+
+    <!-- CONTENT (ICON & TITLE) -->
+    <div class="flex items-center gap-5">
+      <!-- ICON CONTAINER -->
+      <div class="size-16 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center shadow-xl ring-1 ring-white/30">
+        <!-- Default Icon if no image -->
+        <i class="fas fa-heart text-2xl text-white" aria-hidden="true"></i>
+      </div>
+
+      <!-- TEXT CONTENT -->
+      <div>
+        <h1 class="text-3xl sm:text-4xl font-bold tracking-tight">
+         All Categories
+        </h1>
+        <p class="text-white/80 mt-1">
+          View and manage your favorite items
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="min-h-screen bg-gray-50/50">
+  <div class="container mx-auto px-4 py-10">
+    
+    @if (isLoading()) {
+      <!-- سبينر بسيط يظهر وقت التحميل -->
+      <div class="flex justify-center items-center py-20">
+        <i class="fas fa-spinner fa-spin text-4xl text-green-600"></i>
+      </div>
+    } @else {
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-6">
+        
+        @for (category of categoriesList(); track category._id) {
+          <div class="group block p-4 bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md hover:border-green-200 transition-all text-center cursor-pointer">
+            <div class="aspect-square mb-3 overflow-hidden rounded-xl bg-gray-50">
+              <img 
+                [src]="category.image" 
+                [alt]="category.name" 
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+              >
+            </div>
+            <h3 class="text-sm font-semibold text-gray-900 group-hover:text-green-600">
+              {{ category.name }}
+            </h3>
+          </div>
+        }
+
+      </div>
+    }
+
+    @if (!isLoading() && categoriesList().length === 0) {
+      <p class="text-center text-gray-500">No categories found.</p>
+    }
+
+  </div>
+</section>
+<app-featured></app-featured>
